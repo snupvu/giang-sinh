@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mùa Đông Ấm Áp – Sắc Màu Giáng Sinh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Lora:ital,wght@0,400;0,600;1,400&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --pine: #123524;
+      --pine-deep: #0b2217;
+      --pine-soft: #1f4e37;
+      --cranberry: #8b1e24;
+      --cranberry-soft: #fdf2f2;
+      --gold: #c99a3b;
+      --gold-light: #fdf6e7;
+      --cream: #faf6ef;
+      --surface: #ffffff;
+      --border: #e5dccb;
+      --text-main: #23201c;
+      --text-muted: #575047;
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(18, 53, 36, 0.08);
+      --max-w: 1120px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      background-color: var(--cream);
+      color: var(--text-main);
+      line-height: 1.72;
+    }
+
+    a {
+      color: var(--cranberry);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    /* THÔNG TIN SINH VIÊN Ở ĐẦU TRANG */
+    .student-strip {
+      background: var(--pine-deep);
+      color: #f0eadd;
+      font-size: 0.84rem;
+      padding: 9px 20px;
+      border-bottom: 2px solid var(--gold);
+    }
+
+    .student-strip-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .student-strip strong {
+      color: #ffffff;
+    }
+
+    .student-pill {
+      background: rgba(201, 154, 59, 0.2);
+      border: 1px solid rgba(201, 154, 59, 0.55);
+      color: #f4d898;
+      padding: 2px 11px;
+      border-radius: 999px;
+      font-size: 0.77rem;
+      font-weight: 600;
+    }
+
+    /* THANH ĐIỀU HƯỚNG NGANG (STICKY TOP NAVBAR) */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 4px 16px rgba(18, 53, 36, 0.05);
+    }
+
+    .top-nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 13px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .site-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--pine);
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: -0.2px;
+    }
+
+    .site-brand:hover {
+      text-decoration: none;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--cranberry);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-links a {
+      display: inline-block;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: all 0.2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      background: var(--pine);
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: var(--pine);
+      color: #ffffff;
+      border: none;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* HERO TOÀN CHIỀU RỘNG */
+    .hero-banner {
+      position: relative;
+      min-height: 500px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #ffffff;
+      background:
+        linear-gradient(180deg, rgba(11, 34, 23, 0.72) 0%, rgba(18, 53, 36, 0.62) 55%, rgba(11, 34, 23, 0.84) 100%),
+        url('https://commons.wikimedia.org/wiki/Special:FilePath/003_Christmas_market_in_Europe_-_Vienna_Christmas_Market_-_Kerstmarkt.jpg?width=1400') center/cover no-repeat;
+      padding: 72px 22px 62px;
+    }
+
+    .hero-content {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      border: 1px solid rgba(244, 216, 152, 0.7);
+      background: rgba(11, 34, 23, 0.55);
+      color: #f6dca0;
+      padding: 5px 16px;
+      border-radius: 999px;
+      font-size: 0.79rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .hero-content h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(2.1rem, 4.4vw, 3.35rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 16px;
+      text-shadow: 0 3px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    .hero-content p {
+      font-size: 1.04rem;
+      color: #f1ece2;
+      max-width: 650px;
+      margin: 0 auto 26px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: var(--pine-deep);
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 12px 24px;
+      border-radius: 999px;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: #deb251;
+      transform: translateY(-2px);
+      text-decoration: none;
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 12px 22px;
+      border-radius: 999px;
+      transition: background 0.2s;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.24);
+      text-decoration: none;
+    }
+
+    .hero-credit {
+      position: absolute;
+      bottom: 12px;
+      right: 18px;
+      font-size: 0.74rem;
+      color: rgba(255, 255, 255, 0.85);
+      background: rgba(11, 34, 23, 0.65);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .hero-credit a {
+      color: #f6dca0;
+      text-decoration: underline;
+    }
+
+    /* DẢI ĐIỂM NHẤN 3 CỘT NGAY DƯỚI HERO */
+    .highlight-band {
+      margin-top: -34px;
+      position: relative;
+      z-index: 20;
+    }
+
+    .highlight-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .highlight-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--pine);
+      border-radius: 14px;
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .highlight-card:nth-child(2) {
+      border-top-color: var(--cranberry);
+    }
+
+    .highlight-card:nth-child(3) {
+      border-top-color: var(--gold);
+    }
+
+    .highlight-card h3 {
+      font-size: 0.98rem;
+      color: var(--pine);
+      margin-bottom: 6px;
+    }
+
+    .highlight-card p {
+      font-size: 0.87rem;
+      color: var(--text-muted);
+    }
+
+    /* TIÊU ĐỀ PHẦN CHUNG */
+    .page-section {
+      padding: 64px 0 12px;
+      scroll-margin-top: 72px;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 38px;
+    }
+
+    .section-kicker {
+      display: inline-block;
+      font-size: 0.77rem;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--cranberry);
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.7rem, 3vw, 2.35rem);
+      font-weight: 800;
+      color: var(--pine);
+      line-height: 1.22;
+      margin-bottom: 12px;
+    }
+
+    .section-desc {
+      font-size: 0.97rem;
+      color: var(--text-muted);
+    }
+
+    /* PHẦN 2: BỐ CỤC TẠP CHÍ XEN KẼ ẢNH - CHỮ (CC BY 4.0) */
+    .editorial-row {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 32px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .editorial-row.reverse .editorial-media {
+      order: -1;
+    }
+
+    .editorial-text h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.45rem;
+      color: var(--pine);
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    .editorial-text p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .editorial-text p:last-child {
+      margin-bottom: 0;
+    }
+
+    .photo-frame {
+      margin: 0;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #f4efe6;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 290px;
+      object-fit: cover;
+    }
+
+    .photo-caption {
+      padding: 10px 14px;
+      font-size: 0.79rem;
+      color: var(--text-muted);
+      line-height: 1.48;
+      background: #faf6ef;
+      border-top: 1px solid var(--border);
+    }
+
+    .photo-caption a {
+      color: var(--pine);
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
+    /* KHUNG GIẤY PHÉP CREATIVE COMMONS */
+    .license-panel {
+      margin-top: 26px;
+      background: #eef5f0;
+      border: 1.5px solid #a8cbb5;
+      border-left: 6px solid var(--pine);
+      border-radius: 14px;
+      padding: 22px 26px;
+    }
+
+    .license-panel.nc-nd {
+      background: var(--cranberry-soft);
+      border-color: #e6b3b5;
+      border-left-color: var(--cranberry);
+    }
+
+    .license-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 10px;
+    }
+
+    .license-head img {
+      height: 32px;
+      width: auto;
+    }
+
+    .license-head-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--pine);
+    }
+
+    .license-panel.nc-nd .license-head-title {
+      color: var(--cranberry);
+    }
+
+    .license-columns {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .license-item {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      border-radius: 10px;
+      padding: 13px 15px;
+      font-size: 0.88rem;
+    }
+
+    .license-item strong {
+      display: block;
+      color: var(--pine);
+      margin-bottom: 3px;
+    }
+
+    .license-panel.nc-nd .license-item strong {
+      color: var(--cranberry);
+    }
+
+    .license-link-row {
+      margin-top: 12px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* PHẦN 3: BÀI TẢN MẠN (CC BY-NC-ND 4.0) */
+    .essay-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .essay-banner-wrap {
+      position: relative;
+    }
+
+    .essay-banner-wrap img {
+      width: 100%;
+      height: 360px;
+      object-fit: cover;
+    }
+
+    .essay-banner-caption {
+      background: #f6f0e4;
+      padding: 10px 22px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .essay-content {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 36px 28px 34px;
+      font-family: 'Lora', Georgia, serif;
+      font-size: 1.07rem;
+      line-height: 1.88;
+      color: #2c2722;
+    }
+
+    .essay-content h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.65rem;
+      color: var(--cranberry);
+      margin-bottom: 18px;
+      line-height: 1.3;
+      text-align: center;
+    }
+
+    .essay-content p {
+      margin-bottom: 18px;
+    }
+
+    .essay-content p.lead-para::first-letter {
+      float: left;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 3.6rem;
+      line-height: 0.82;
+      padding: 6px 12px 0 0;
+      font-weight: 800;
+      color: var(--cranberry);
+    }
+
+    .essay-quote {
+      margin: 24px 0;
+      padding: 18px 24px;
+      border-left: 4px solid var(--gold);
+      background: var(--gold-light);
+      font-style: italic;
+      color: var(--pine);
+      font-size: 1.04rem;
+      border-radius: 0 10px 10px 0;
+    }
+
+    .essay-license-wrap {
+      padding: 0 28px 32px;
+    }
+
+    /* PHẦN 4: BẢNG KÊ KHAI NGUỒN HÌNH ẢNH MỞ (OER) */
+    .table-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .oer-note {
+      background: var(--gold-light);
+      border-left: 4px solid var(--gold);
+      border-radius: 0 10px 10px 0;
+      padding: 13px 16px;
+      font-size: 0.9rem;
+      color: #4b3d20;
+      margin-bottom: 20px;
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 780px;
+      font-size: 0.87rem;
+    }
+
+    th, td {
+      padding: 13px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    th {
+      background: var(--pine);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.82rem;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:nth-child(even) td {
+      background: #fcfaf6;
+    }
+
+    .thumb-preview {
+      width: 78px;
+      height: 54px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+
+    .license-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.77rem;
+      font-weight: 700;
+      background: #e6f2ea;
+      color: var(--pine);
+      white-space: nowrap;
+    }
+
+    .license-badge.cc0 {
+      background: #efe9dc;
+      color: #5a4618;
+    }
+
+    .license-badge.ncnd {
+      background: #fae4e5;
+      color: var(--cranberry);
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-top: 22px;
+    }
+
+    .summary-box {
+      background: #faf6ef;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      font-size: 0.89rem;
+    }
+
+    .summary-box h4 {
+      color: var(--pine);
+      margin-bottom: 6px;
+      font-size: 0.96rem;
+    }
+
+    /* CHÂN TRANG (THÔNG TIN SINH VIÊN Ở CUỐI TRANG) */
+    .site-footer {
+      margin-top: 68px;
+      background: var(--pine-deep);
+      color: #e8e1d3;
+      border-top: 3px solid var(--gold);
+      padding: 30px 22px;
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .site-footer strong {
+      color: #ffffff;
+    }
+
+    .site-footer a {
+      color: #f4d898;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .menu-toggle {
+        display: inline-block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: #ffffff;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 12px 22px 18px;
+        border-bottom: 1px solid var(--border);
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-links a {
+        border-radius: 10px;
+      }
+
+      .highlight-grid,
+      .editorial-row,
+      .license-columns,
+      .summary-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .editorial-row.reverse .editorial-media {
+        order: 0;
+      }
+
+      .hero-credit {
+        position: static;
+        display: inline-block;
+        margin-top: 20px;
+      }
+
+      .highlight-band {
+        margin-top: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- THÔNG TIN SINH VIÊN Ở ĐẦU TRANG -->
+  <div class="student-strip">
+    <div class="student-strip-inner">
+      <div>
+        Sinh viên thực hiện: <strong>Hoàng Bảo Đức</strong> &nbsp;|&nbsp; MSV: <strong>261052805631</strong> &nbsp;|&nbsp; Lớp: <strong>MED1-2610528.01</strong>
+      </div>
+      <span class="student-pill">Chủ đề: Giáng sinh &amp; Tài nguyên mở (OER)</span>
+    </div>
+  </div>
+
+  <!-- THANH ĐIỀU HƯỚNG NGANG -->
+  <header class="top-nav">
+    <div class="top-nav-inner">
+      <a href="#mo-dau" class="site-brand">
+        <span class="brand-icon" aria-hidden="true">★</span>
+        <span>Mùa Đông Ấm Áp</span>
+      </a>
+      <button class="menu-toggle" type="button" onclick="toggleNav()">☰ Danh mục</button>
+      <nav aria-label="Điều hướng chính">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#mo-dau" class="active" onclick="closeNav()">Mở đầu</a></li>
+          <li><a href="#bieu-tuong-cc-by" onclick="closeNav()">Nét đẹp (CC BY 4.0)</a></li>
+          <li><a href="#tan-man-nc-nd" onclick="closeNav()">Tản mạn (CC BY-NC-ND 4.0)</a></li>
+          <li><a href="#nguon-oer" onclick="closeNav()">Nguồn ảnh OER</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== HERO ==================== -->
+    <section id="mo-dau" class="hero-banner">
+      <div class="hero-content">
+        <span class="hero-eyebrow">Chuyên trang mùa lễ hội cuối năm</span>
+        <h1>Sắc Màu Giáng Sinh &amp; Ánh Sáng Của Sự Sẻ Chia</h1>
+        <p>
+          Từ những khu chợ gỗ rực sáng giữa trời Âu đến hương bánh quy gừng ấm nồng trong gian bếp nhỏ, Giáng sinh là dịp để con người chậm lại, trao nhau lời chúc bình an và sưởi ấm những ngày cuối năm.
+        </p>
+        <div class="hero-buttons">
+          <a href="#bieu-tuong-cc-by" class="btn-primary">Khám phá phong tục</a>
+          <a href="#nguon-oer" class="btn-secondary">Xem bảng nguồn ảnh OER</a>
+        </div>
+      </div>
+      <div class="hero-credit">
+        Ảnh nền: <a href="https://commons.wikimedia.org/wiki/File:003_Christmas_market_in_Europe_-_Vienna_Christmas_Market_-_Kerstmarkt.jpg" target="_blank" rel="noopener noreferrer">Marek Ślusarczyk (Tupungato)</a> –
+        <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener noreferrer">CC BY 3.0</a>
+      </div>
+    </section>
+
+    <!-- DẢI TÓM TẮT 3 CỘT -->
+    <div class="container highlight-band">
+      <div class="highlight-grid">
+        <div class="highlight-card">
+          <h3>Hình ảnh tài nguyên mở (OER)</h3>
+          <p>Toàn bộ ảnh chụp minh họa được chọn lọc từ Wikimedia Commons với giấy phép mở CC BY và CC0 rõ ràng, tuân thủ đúng phạm vi sử dụng.</p>
+        </div>
+        <div class="highlight-card">
+          <h3>Nội dung mở CC BY 4.0</h3>
+          <p>Chuyên mục phong tục và biểu tượng Giáng sinh cho phép chia sẻ, tái sử dụng và chỉnh sửa chỉ với điều kiện ghi công nguồn.</p>
+        </div>
+        <div class="highlight-card">
+          <h3>Nội dung CC BY-NC-ND 4.0</h3>
+          <p>Bài tản mạn đêm Noel chỉ cho phép chia sẻ lại nguyên bản, phục vụ mục đích phi thương mại và không phân phối bản phái sinh.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== MỤC 1: NỘI DUNG CC BY 4.0 ==================== -->
+    <section id="bieu-tuong-cc-by" class="page-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Chuyên mục 01 • Chia sẻ mở chỉ yêu cầu ghi công</span>
+          <h2 class="section-title">Những biểu tượng làm nên mùa Giáng sinh</h2>
+          <p class="section-desc">
+            Mỗi chi tiết xuất hiện vào tháng Mười Hai đều mang một câu chuyện lịch sử riêng, góp phần tạo nên bầu không khí ấm áp và dễ nhận ra trên khắp thế giới.
+          </p>
+        </div>
+
+        <!-- Hàng 1: Chữ trái - Ảnh phải -->
+        <article class="editorial-row">
+          <div class="editorial-text">
+            <h3>Ánh sáng lễ hội trên các đại lộ và khu chợ mùa đông</h3>
+            <p>
+              Khi hoàng hôn tháng Mười Hai buông xuống sớm hơn, những dãy đèn vàng và vòng nguyệt quế treo cao biến đường phố thành một bức tranh lễ hội sống động. Ở nhiều thành phố châu Âu, người dân thường ghé qua khu chợ mùa đông để ngắm đồ trang trí thủ công, thưởng thức đồ uống nóng và trò chuyện cùng bạn bè.
+            </p>
+            <p>
+              Ánh đèn Giáng sinh không chỉ để trang trí cho rực rỡ; qua nhiều thế kỷ, đó còn là hình ảnh tượng trưng cho niềm hy vọng và sự ấm áp giữa khoảng thời gian lạnh giá nhất của năm.
+            </p>
+          </div>
+          <figure class="photo-frame">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Covent_Garden,_Christmas_decorations_2025-11-16.jpg?width=1000" alt="Không gian trang trí Giáng sinh rực sáng tại Covent Garden, London" loading="lazy" />
+            <figcaption class="photo-caption">
+              Trang trí Giáng sinh tại Covent Garden, London (2025). Ảnh:
+              <a href="https://commons.wikimedia.org/wiki/File:Covent_Garden,_Christmas_decorations_2025-11-16.jpg" target="_blank" rel="noopener noreferrer">Matt Brown / Wikimedia Commons</a>
+              (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>).
+            </figcaption>
+          </figure>
+        </article>
+
+        <!-- Hàng 2: Ảnh trái - Chữ phải -->
+        <article class="editorial-row reverse">
+          <div class="editorial-text">
+            <h3>Hương vị bánh quy gừng trong căn bếp gia đình</h3>
+            <p>
+              Nhắc đến ẩm thực mùa Noel, bánh quy gừng luôn nằm ở vị trí đầu tiên. Sự kết hợp giữa bột gừng, quế, đinh hương và mật mía tạo nên mùi thơm đặc trưng lan tỏa khắp căn nhà ngay khi mở lò nướng.
+            </p>
+            <p>
+              Ở nhiều gia đình, làm bánh quy gừng là hoạt động gắn kết quen thuộc vào dịp cuối tuần trước lễ: người lớn nhào bột và nướng bánh, trẻ nhỏ trang trí đường trắng thành hình ngôi sao, bông tuyết hay những người tuyết ngộ nghĩnh.
+            </p>
+          </div>
+          <figure class="photo-frame">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Making_gingerbread_cookies_for_Christmas_(16278620903).jpg?width=900" alt="Quá trình làm bánh quy gừng cho mùa Giáng sinh" loading="lazy" />
+            <figcaption class="photo-caption">
+              Làm bánh quy gừng cho dịp Giáng sinh. Ảnh:
+              <a href="https://commons.wikimedia.org/wiki/File:Making_gingerbread_cookies_for_Christmas_(16278620903).jpg" target="_blank" rel="noopener noreferrer">Ruth Hartnup / Wikimedia Commons</a>
+              (<a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>).
+            </figcaption>
+          </figure>
+        </article>
+
+        <!-- Hàng 3: Chữ trái - Ảnh phải -->
+        <article class="editorial-row">
+          <div class="editorial-text">
+            <h3>Sắc màu Giáng sinh giao thoa trên toàn cầu</h3>
+            <p>
+              Dù không có tuyết rơi ở những quốc gia nhiệt đới hay cận nhiệt đới, không khí Giáng sinh vẫn được đón nhận nồng nhiệt qua những tuyến phố phủ đầy ánh đèn, cây thông trang trí rực rỡ và các buổi gặp gỡ ấm cúng cuối năm.
+            </p>
+            <p>
+              Từ châu Âu, châu Mỹ cho đến châu Á, mỗi vùng đất đều giữ nét riêng nhưng cùng gặp nhau ở một điểm chung giản dị: mong muốn khép lại một năm bận rộn bằng niềm vui và sự sum vầy.
+            </p>
+          </div>
+          <figure class="photo-frame">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Christmas_decorations_and_lightings_at_Park_Street,_Kolkata.jpg?width=1000" alt="Đường phố trang trí đèn Giáng sinh tại Park Street, Kolkata" loading="lazy" />
+            <figcaption class="photo-caption">
+              Đèn trang trí Giáng sinh tại phố Park Street, Kolkata. Ảnh:
+              <a href="https://commons.wikimedia.org/wiki/File:Christmas_decorations_and_lightings_at_Park_Street,_Kolkata.jpg" target="_blank" rel="noopener noreferrer">Dibyendutwipzbiswas / Wikimedia Commons</a>
+              (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>).
+            </figcaption>
+          </figure>
+        </article>
+
+        <!-- KHUNG GIẤY PHÉP CC BY 4.0 -->
+        <div class="license-panel">
+          <div class="license-head">
+            <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">
+              <img src="https://commons.wikimedia.org/wiki/Special:FilePath/CC_BY_icon.svg" alt="Biểu tượng Creative Commons CC BY 4.0" />
+            </a>
+            <div class="license-head-title">Giấy phép nội dung: Creative Commons Ghi công 4.0 Quốc tế (CC BY 4.0)</div>
+          </div>
+          <p style="font-size:0.92rem;">
+            Toàn bộ phần nội dung chữ trong chuyên mục <strong>"Những biểu tượng làm nên mùa Giáng sinh"</strong> được chia sẻ theo giấy phép mở chỉ yêu cầu ghi công nguồn (<strong>CC BY 4.0</strong>).
+          </p>
+          <div class="license-columns">
+            <div class="license-item">
+              <strong>Quyền được phép sử dụng</strong>
+              Bạn được tự do sao chép, phân phối lại trên mọi phương tiện, chỉnh sửa, dịch thuật và sử dụng cho bất kỳ mục đích nào (kể cả mục đích thương mại).
+            </div>
+            <div class="license-item">
+              <strong>Điều kiện duy nhất: Ghi công (BY)</strong>
+              Ghi rõ nguồn trích dẫn từ trang <em>Mùa Đông Ấm Áp – Sắc Màu Giáng Sinh</em>, đính kèm liên kết giấy phép gốc và nêu rõ nếu bạn đã chỉnh sửa nội dung.
+            </div>
+          </div>
+          <div class="license-link-row">
+            Lưu ý: Các hình ảnh minh họa đính kèm tuân theo giấy phép gốc của từng ảnh (CC BY 2.0 / CC BY 4.0) như ghi chú dưới mỗi ảnh. Toàn văn điều khoản:
+            <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">https://creativecommons.org/licenses/by/4.0/</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MỤC 2: NỘI DUNG CC BY-NC-ND 4.0 ==================== -->
+    <section id="tan-man-nc-nd" class="page-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Chuyên mục 02 • Ghi công – Phi thương mại – Không phái sinh</span>
+          <h2 class="section-title">Góc tản mạn đêm Noel</h2>
+        </div>
+
+        <article class="essay-card">
+          <div class="essay-banner-wrap">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Christmas-xmas-gifts-presents_(23698727474).jpg?width=1200" alt="Những hộp quà Giáng sinh được gói cẩn thận" loading="lazy" />
+            <div class="essay-banner-caption">
+              Những hộp quà mùa Giáng sinh. Ảnh:
+              <a href="https://commons.wikimedia.org/wiki/File:Christmas-xmas-gifts-presents_(23698727474).jpg" target="_blank" rel="noopener noreferrer">www.Pixel.la Free Stock Photos / Wikimedia Commons</a>
+              (<a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0 1.0 – Phạm vi công cộng</a>).
+            </div>
+          </div>
+
+          <div class="essay-content">
+            <h3>Món quà nhỏ giữa những ngày cuối năm vội vã</h3>
+            <p class="lead-para">
+              Càng lớn lên, người ta càng ít chờ đợi những chiếc hộp quà thật to dưới gốc cây thông. Có lẽ bởi theo thời gian, ai cũng dần nhận ra điều khiến đêm Giáng sinh trở nên đáng nhớ không nằm ở giá trị của món đồ bên trong lớp giấy gói, mà ở khoảnh khắc có người nhớ đến mình giữa một tháng Mười Hai bận rộn.
+            </p>
+            <p>
+              Một tin nhắn hỏi thăm ngắn ngủi sau cả năm ít liên lạc, một chiếc khăn len quàng vội trước khi ra gió lạnh, hay đơn giản là bữa tối đủ mặt các thành viên quanh chiếc bàn nhỏ đều có sức nặng rất riêng. Giữa nhịp sống luôn thúc giục con người phải bước nhanh hơn, đêm Noel giống như một dấu lặng dịu dàng để mọi người có cớ dừng lại và nói lời cảm ơn.
+            </p>
+            <blockquote class="essay-quote">
+              Món quà trọn vẹn nhất của mùa Giáng sinh đôi khi chỉ là thời gian ta thực sự dành cho nhau, không vội vàng và không bị màn hình điện thoại chen ngang.
+            </blockquote>
+            <p>
+              Ngoài kia, ánh đèn trên các con phố rồi sẽ dần tắt khi sang tháng Giêng, những bản nhạc quen thuộc cũng nhường chỗ cho thanh âm đầu năm mới. Nhưng hơi ấm của một buổi tối bình yên bên người thân thì còn ở lại rất lâu — đủ để đi cùng mỗi người suốt chặng đường phía trước.
+            </p>
+          </div>
+
+          <!-- KHUNG GIẤY PHÉP CC BY-NC-ND 4.0 -->
+          <div class="essay-license-wrap">
+            <div class="license-panel nc-nd">
+              <div class="license-head">
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">
+                  <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Cc_by-nc-nd_icon.svg" alt="Biểu tượng Creative Commons CC BY-NC-ND 4.0" />
+                </a>
+                <div class="license-head-title">Giấy phép nội dung: Creative Commons Ghi công – Phi thương mại – Không phái sinh 4.0 Quốc tế (CC BY-NC-ND 4.0)</div>
+              </div>
+              <p style="font-size:0.92rem;">
+                Bài viết <strong>"Món quà nhỏ giữa những ngày cuối năm vội vã"</strong> được chia sẻ theo điều khoản <strong>CC BY-NC-ND 4.0</strong>.
+              </p>
+              <div class="license-columns">
+                <div class="license-item">
+                  <strong>Quyền được phép</strong>
+                  Bạn được tải về và chia sẻ lại bài viết ở dạng <strong>nguyên trạng</strong> (không cắt sửa câu chữ), kèm theo ghi công nguồn rõ ràng (<strong>BY</strong>).
+                </div>
+                <div class="license-item">
+                  <strong>Giới hạn bắt buộc</strong>
+                  <strong>Phi thương mại (NC):</strong> Không được sử dụng cho mục đích sinh lợi.<br />
+                  <strong>Không phái sinh (ND):</strong> Không được phân phối các phiên bản đã chỉnh sửa, cắt ghép hoặc biến đổi từ bài viết này.
+                </div>
+              </div>
+              <div class="license-link-row">
+                Lưu ý: Hình ảnh minh họa đi kèm thuộc giấy phép CC0 1.0 (tương thích hoàn toàn để hiển thị trong mục này). Toàn văn điều khoản:
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">https://creativecommons.org/licenses/by-nc-nd/4.0/</a>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== MỤC 3: KÊ KHAI NGUỒN ẢNH OER ==================== -->
+    <section id="nguon-oer" class="page-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Chuyên mục 03 • Minh bạch bản quyền</span>
+          <h2 class="section-title">Kê khai nguồn hình ảnh tài nguyên mở (OER)</h2>
+          <p class="section-desc">
+            Tài nguyên mở được sử dụng trong trang web này là các <strong>hình ảnh</strong> và <strong>biểu tượng giấy phép</strong> từ kho dữ liệu mở Wikimedia Commons.
+          </p>
+        </div>
+
+        <div class="table-card">
+          <div class="oer-note">
+            <strong>Phạm vi áp dụng:</strong> Toàn bộ phần văn bản về Giáng sinh trên trang do nội dung biên soạn mới (không sao chép văn bản từ nguồn OER). Các hình ảnh dưới đây được nhúng đúng theo điều kiện ghi công và phạm vi cho phép của từng giấy phép mở.
+          </div>
+
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>STT</th>
+                  <th>Xem trước</th>
+                  <th>Tài nguyên hình ảnh</th>
+                  <th>Tác giả &amp; Nguồn gốc</th>
+                  <th>Giấy phép</th>
+                  <th>Phạm vi sử dụng hợp lệ</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>1</td>
+                  <td>
+                    <img class="thumb-preview" src="https://commons.wikimedia.org/wiki/Special:FilePath/003_Christmas_market_in_Europe_-_Vienna_Christmas_Market_-_Kerstmarkt.jpg?width=240" alt="Ảnh nhỏ chợ Giáng sinh Vienna" loading="lazy" />
+                  </td>
+                  <td><strong>Chợ Giáng sinh Vienna</strong><br />(Ảnh nền phần Mở đầu)</td>
+                  <td>
+                    Marek Ślusarczyk (Tupungato)<br />
+                    <a href="https://commons.wikimedia.org/wiki/File:003_Christmas_market_in_Europe_-_Vienna_Christmas_Market_-_Kerstmarkt.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>
+                  </td>
+                  <td><a class="license-badge" href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener noreferrer">CC BY 3.0</a></td>
+                  <td>Được phép hiển thị làm ảnh nền Hero, ghi công tác giả và dẫn liên kết giấy phép trực tiếp ở góc ảnh.</td>
+                </tr>
+                <tr>
+                  <td>2</td>
+                  <td>
+                    <img class="thumb-preview" src="https://commons.wikimedia.org/wiki/Special:FilePath/Covent_Garden,_Christmas_decorations_2025-11-16.jpg?width=240" alt="Ảnh nhỏ Covent Garden London" loading="lazy" />
+                  </td>
+                  <td><strong>Trang trí Giáng sinh Covent Garden</strong><br />(Mục 01 – Hàng 1)</td>
+                  <td>
+                    Matt Brown<br />
+                    <a href="https://commons.wikimedia.org/wiki/File:Covent_Garden,_Christmas_decorations_2025-11-16.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>
+                  </td>
+                  <td><a class="license-badge" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></td>
+                  <td>Phù hợp hoàn toàn trong mục CC BY 4.0; đã ghi rõ tên tác giả, nguồn gốc và liên kết giấy phép dưới chú thích ảnh.</td>
+                </tr>
+                <tr>
+                  <td>3</td>
+                  <td>
+                    <img class="thumb-preview" src="https://commons.wikimedia.org/wiki/Special:FilePath/Making_gingerbread_cookies_for_Christmas_(16278620903).jpg?width=240" alt="Ảnh nhỏ bánh quy gừng" loading="lazy" />
+                  </td>
+                  <td><strong>Làm bánh quy gừng Giáng sinh</strong><br />(Mục 01 – Hàng 2)</td>
+                  <td>
+                    Ruth Hartnup<br />
+                    <a href="https://commons.wikimedia.org/wiki/File:Making_gingerbread_cookies_for_Christmas_(16278620903).jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>
+                  </td>
+                  <td><a class="license-badge" href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer">CC BY 2.0</a></td>
+                  <td>Được phép chia sẻ và hiển thị kèm ghi công tác giả đầy đủ; tương thích với chuyên mục CC BY 4.0.</td>
+                </tr>
+                <tr>
+                  <td>4</td>
+                  <td>
+                    <img class="thumb-preview" src="https://commons.wikimedia.org/wiki/Special:FilePath/Christmas_decorations_and_lightings_at_Park_Street,_Kolkata.jpg?width=240" alt="Ảnh nhỏ Park Street Kolkata" loading="lazy" />
+                  </td>
+                  <td><strong>Đèn Giáng sinh tại Park Street, Kolkata</strong><br />(Mục 01 – Hàng 3)</td>
+                  <td>
+                    Dibyendutwipzbiswas<br />
+                    <a href="https://commons.wikimedia.org/wiki/File:Christmas_decorations_and_lightings_at_Park_Street,_Kolkata.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>
+                  </td>
+                  <td><a class="license-badge" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></td>
+                  <td>Sử dụng hợp lệ kèm ghi công tác giả, nguồn lưu trữ Wikimedia Commons và liên kết giấy phép.</td>
+                </tr>
+                <tr>
+                  <td>5</td>
+                  <td>
+                    <img class="thumb-preview" src="https://commons.wikimedia.org/wiki/Special:FilePath/Christmas-xmas-gifts-presents_(23698727474).jpg?width=240" alt="Ảnh nhỏ hộp quà Giáng sinh" loading="lazy" />
+                  </td>
+                  <td><strong>Những hộp quà Giáng sinh</strong><br />(Ảnh minh họa Mục 02)</td>
+                  <td>
+                    www.Pixel.la Free Stock Photos<br />
+                    <a href="https://commons.wikimedia.org/wiki/File:Christmas-xmas-gifts-presents_(23698727474).jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>
+                  </td>
+                  <td><a class="license-badge cc0" href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0 1.0</a></td>
+                  <td>Tài nguyên phạm vi công cộng (CC0), cho phép dùng tự do và không gây xung đột giấy phép với bài viết CC BY-NC-ND 4.0.</td>
+                </tr>
+                <tr>
+                  <td>6</td>
+                  <td>
+                    <img style="height:26px; width:auto;" src="https://commons.wikimedia.org/wiki/Special:FilePath/CC_BY_icon.svg" alt="Biểu tượng CC BY" loading="lazy" />
+                  </td>
+                  <td><strong>Biểu tượng CC BY &amp; CC BY-NC-ND</strong><br />(Khung giấy phép Mục 01 &amp; 02)</td>
+                  <td>
+                    Creative Commons<br />
+                    <a href="https://commons.wikimedia.org/wiki/File:CC_BY_icon.svg" target="_blank" rel="noopener noreferrer">CC BY icon</a> •
+                    <a href="https://commons.wikimedia.org/wiki/File:Cc_by-nc-nd_icon.svg" target="_blank" rel="noopener noreferrer">CC BY-NC-ND icon</a>
+                  </td>
+                  <td><a class="license-badge ncnd" href="https://creativecommons.org/policies" target="_blank" rel="noopener noreferrer">CC Trademark Policy</a></td>
+                  <td>Giữ nguyên tỷ lệ, màu sắc gốc và gắn siêu liên kết trực tiếp tới văn bản giấy phép Creative Commons tương ứng.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="summary-grid">
+            <div class="summary-box">
+              <h4>Nội dung chia sẻ 1 — CC BY 4.0</h4>
+              <p style="color:var(--text-muted);">
+                Áp dụng cho <strong>Chuyên mục 01 (Những biểu tượng làm nên mùa Giáng sinh)</strong>. Chỉ yêu cầu ghi công nguồn khi sao chép, phân phối hoặc chỉnh sửa lại.
+              </p>
+            </div>
+            <div class="summary-box">
+              <h4>Nội dung chia sẻ 2 — CC BY-NC-ND 4.0</h4>
+              <p style="color:var(--text-muted);">
+                Áp dụng cho <strong>Chuyên mục 02 (Góc tản mạn đêm Noel)</strong>. Yêu cầu ghi công nguồn, cấm sử dụng thương mại và cấm phân phối bản phái sinh.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- CHÂN TRANG (THÔNG TIN SINH VIÊN Ở CUỐI TRANG) -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>Mùa Đông Ấm Áp</strong> &nbsp;•&nbsp; Thực hiện: <strong>Hoàng Bảo Đức</strong> – MSV: <strong>261052805631</strong> – Lớp: <strong>MED1-2610528.01</strong>
+      </div>
+      <div>
+        Giấy phép nội dung:
+        <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> &amp;
+        <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function toggleNav() {
+      document.getElementById('navLinks').classList.toggle('open');
+    }
+
+    function closeNav() {
+      document.getElementById('navLinks').classList.remove('open');
+    }
+
+    const sections = document.querySelectorAll('main section[id]');
+    const links = document.querySelectorAll('#navLinks a');
+    const observer = new IntersectionObserver(
+      entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            links.forEach(a => {
+              a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id);
+            });
+          }
+        });
+      },
+      { rootMargin: '-25% 0px -60% 0px' }
+    );
+    sections.forEach(s => observer.observe(s));
+  </script>
+</body>
+</html>
